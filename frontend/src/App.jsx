@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "./App.css";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 function App() {
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
@@ -10,9 +12,7 @@ function App() {
   useEffect(() => {
     async function obtenerProductos() {
       try {
-        const respuesta = await axios.get(
-          "http://localhost:3000/api/products"
-        );
+        const respuesta = await axios.get(`${API_URL}/api/products`);
         setProductos(respuesta.data.data);
       } catch {
         setError("No se pudo cargar el catálogo. Inténtalo más tarde.");
