@@ -1,0 +1,45 @@
+newman
+
+Catálogo PERN - U4
+
+❏ HU01 - Consultar catálogo
+↳ GET /api/products
+  GET http://localhost:3000/api/products [200 OK, 899B, 20ms]
+  ✓  Responde 200
+  ✓  Responde JSON
+  ✓  data es un arreglo
+  ✓  Cada producto tiene id, name, price (número) e image
+  ✓  Tiempo de respuesta menor a 2 s
+  ┌
+  │ 'Productos recibidos:', 0
+  └
+
+↳ Ruta inexistente (404)
+  GET http://localhost:3000/api/productos [404 Not Found, 994B, 2ms]
+  ✓  Responde 404
+  ✓  Formato de error estándar
+
+↳ JSON mal formado (400)
+  POST http://localhost:3000/api/products [400 Bad Request, 1kB, 3ms]
+  ✓  Responde 400
+  ✓  Código INVALID_JSON
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │               3 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │               3 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               0 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │               9 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 85ms                                    │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 215B (approx)                          │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 8ms [min: 2ms, max: 20ms, s.d.: 8ms] │
+└─────────────────────────────────────────────────────────────┘

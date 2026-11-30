@@ -1,0 +1,14 @@
+                                       Table "public.products"
+   Column   |           Type           | Collation | Nullable |               Default                
+------------+--------------------------+-----------+----------+--------------------------------------
+ id         | integer                  |           | not null | nextval('products_id_seq'::regclass)
+ name       | character varying(255)   |           | not null | 
+ price      | numeric(10,2)            |           | not null | 
+ image      | character varying(500)   |           | not null | 
+ created_at | timestamp with time zone |           | not null | CURRENT_TIMESTAMP
+Indexes:
+    "products_pkey" PRIMARY KEY, btree (id)
+Check constraints:
+    "products_name_check" CHECK (char_length(TRIM(BOTH FROM name)) > 0)
+    "products_price_check" CHECK (price > 0::numeric)
+

@@ -1,0 +1,56 @@
+newman
+
+Catálogo PERN - U4
+
+❏ Sistema
+↳ Health check
+  GET http://localhost:3000/health [200 OK, 936B, 17ms]
+  ✓  Responde 200
+  ✓  Mensaje de estado
+
+↳ Documentación OpenAPI
+  GET http://localhost:3000/api/docs.json [200 OK, 3.96kB, 2ms]
+  ✓  Responde 200
+  ✓  Documenta /api/products
+
+❏ HU01 - Consultar catálogo
+↳ GET /api/products
+  GET http://localhost:3000/api/products [200 OK, 1.16kB, 3ms]
+  ✓  Responde 200
+  ✓  Responde JSON
+  ✓  data es un arreglo
+  ✓  Cada producto tiene id, name, price (número) e image
+  ✓  Tiempo de respuesta menor a 2 s
+  ┌
+  │ 'Productos recibidos:', 2
+  └
+
+↳ Ruta inexistente (404)
+  GET http://localhost:3000/api/productos [404 Not Found, 994B, 2ms]
+  ✓  Responde 404
+  ✓  Formato de error estándar
+
+↳ JSON mal formado (400)
+  POST http://localhost:3000/api/products [400 Bad Request, 1kB, 3ms]
+  ✓  Responde 400
+  ✓  Código INVALID_JSON
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │               5 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │               5 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               0 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              13 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 104ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 3.59kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 5ms [min: 2ms, max: 17ms, s.d.: 5ms] │
+└─────────────────────────────────────────────────────────────┘

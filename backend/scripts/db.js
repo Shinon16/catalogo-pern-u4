@@ -1,20 +1,13 @@
-// Prepara la base de datos en Neon a partir de los archivos SQL.
+// Prepara la base de datos (Neon o PostgreSQL local) a partir de los archivos SQL.
 // Uso:
 //   npm run db:schema   -> crea la tabla products
 //   npm run db:seed     -> inserta los dos productos de ejemplo
 //   npm run db:reset    -> borra todos los productos (para probar el catálogo vacío)
 import "dotenv/config";
 import { readFile } from "node:fs/promises";
-import { neon } from "@neondatabase/serverless";
+import { query } from "../src/db.js";
 
-if (!process.env.DATABASE_URL) {
-  console.error("Falta configurar DATABASE_URL en backend/.env");
-  process.exit(1);
-}
-
-const sql = neon(process.env.DATABASE_URL);
 const accion = process.argv[2];
-
 const archivos = {
   schema: "database/schema.sql",
   seed: "database/seed.sql"
@@ -31,22 +24,24 @@ async function ejecutarArchivo(ruta) {
     .filter(Boolean);
 
   for (const sentencia of sentencias) {
-    await sql.query(sentencia);
+    await query(sentencia);
   }
 }
 
 try {
   if (accion === "reset") {
-    await sql.query("TRUNCATE TABLE products RESTART IDENTITY");
+    await query("TRUNCATE TABLE products RESTART IDENTITY");
     console.log("Tabla products vacía.");
   } else if (archivos[accion]) {
     await ejecutarArchivo(archivos[accion]);
     console.log(`Listo: ${archivos[accion]}`);
   } else {
     console.error("Acción no válida. Usa: schema, seed o reset");
-    process.exit(1);
+    process.exitCode = 1;
   }
 } catch (error) {
   console.error("Error al preparar la base de datos:", error.message);
-  process.exit(1);
+  process.exitCode = 1;
+} finally {
+  process.exit();
 }

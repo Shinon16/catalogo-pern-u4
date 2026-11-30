@@ -15,15 +15,32 @@ backend/
   database/schema.sql   esquema de la tabla products
   database/seed.sql     dos productos de ejemplo
   scripts/db.js         prepara la base (schema, seed, reset)
-  src/                  servidor Express (rutas, controladores, conexión)
+  src/app.js            aplicación Express (middlewares, rutas, errores)
+  src/server.js         arranca el servidor
+  src/db.js             conexión (Neon o PostgreSQL local), consultas parametrizadas
+  src/routes/           rutas REST
+  src/controllers/      controladores
+  src/repositories/     acceso a datos (SQL)
+  src/middlewares/      manejo central de errores
+  src/docs/openapi.js   documentación OpenAPI (Swagger)
+  tests/                pruebas Jest + Supertest
 frontend/               React + Vite
 docs/                   flujo, pruebas de aceptación, colección de Postman y evidencias
 ```
 
+## Equipo
+
+- Acosta Alvarez Alexis
+- Alejos Macías Pablo Alexander
+- Moreno Medrano Paul
+- Páramo Bautista Christian Raúl
+
+Docente: José Guillermo Fierro Mendoza
+
 ## Requisitos
 
 - Node.js 20 o superior y npm
-- Una base de datos PostgreSQL en [Neon](https://neon.tech)
+- Una base de datos PostgreSQL en [Neon](https://neon.tech) (o PostgreSQL local para pruebas: `DATABASE_URL=postgresql://usuario:clave@localhost:5432/catalogo`)
 
 ## Variables de entorno
 
@@ -77,7 +94,27 @@ Abrir la dirección que muestra Vite (normalmente http://localhost:5173).
 | Método | Ruta | Descripción | Respuestas |
 |--------|------|-------------|------------|
 | GET | `/health` | Comprueba que la API funciona | 200 |
-| GET | `/api/products` | Lista los productos | 200 `{ data: [...] }`, 500 |
+| GET | `/api/docs` | Documentación interactiva (Swagger UI) | 200 |
+| GET | `/api/docs.json` | Especificación OpenAPI 3 | 200 |
+| GET | `/api/products` | Lista los productos | 200 `{ data: [...] }`, 500, 503 |
+
+Los errores siempre responden `{ "error": { "status", "code", "message" } }`. Lista completa en [docs/api-errores.md](docs/api-errores.md).
+
+## Documentación de la API (Swagger)
+
+Con el backend encendido abrir **http://localhost:3000/api/docs**. Desde ahí se puede probar cada endpoint con *Try it out*.
+
+## Pruebas
+
+```bash
+cd backend
+npm test               # Jest + Supertest
+npm run test:postman   # colección de Postman con Newman (la API debe estar encendida)
+```
+
+Para incluir las pruebas de integración con PostgreSQL real, definir `TEST_DATABASE_URL` con una base de **pruebas** (estas pruebas vacían la tabla).
+
+La colección de Postman está en `docs/postman/catalogo-pern.postman_collection.json` (Postman → Import).
 
 ## Historias y liberaciones
 
