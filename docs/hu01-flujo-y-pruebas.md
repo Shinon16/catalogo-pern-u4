@@ -4,20 +4,7 @@
 
 ## Flujo de la consulta (React → Express → PostgreSQL)
 
-```text
-React (App.jsx)              Express (API REST)                              PostgreSQL
-───────────────              ──────────────────                              ──────────
-useEffect al cargar ─GET /api/products─▶ app.js (helmet, cors, morgan, json)
-                                          └▶ products.routes.js
-                                              └▶ products.controller.js  getProducts()
-                                                  └▶ products.repository.js findAll()
-                                                      └▶ db.js query() ─SELECT id,name,price,image─▶ tabla products
-                                                                       ◀──────── filas ────────────
-                    ◀── 200 { data: [...] } ── (price convertido a número)
-setProductos(data) → muestra nombre, precio e imagen
-                     o "no hay productos" si data = []
-                     o el mensaje de error si la API responde 4xx/5xx
-```
+![Flujo de una consulta HU01](flujo-hu01.png)
 
 1. **React** monta `App` y en `useEffect` llama con **Axios** a `GET ${VITE_API_URL}/api/products`.
 2. **Express** recibe la petición. `helmet` agrega encabezados de seguridad, `cors` solo permite el origen de React (`FRONTEND_ORIGIN`) y `morgan` registra método, ruta, código y tiempo.
