@@ -1,0 +1,16 @@
+products.integration.test.js
+  ✓ HU01 · GET /api/products con PostgreSQL real › con dos productos en PostgreSQL la API responde 200 y ambos
+  ✓ HU01 · GET /api/products con PostgreSQL real › con la tabla vacía responde 200 con data: []
+  ✓ HU01 · GET /api/products con PostgreSQL real › el esquema rechaza un precio no positivo (restricción CHECK)
+products.unit.test.js
+  ✓ HU01 · GET /api/products (repositorio simulado) › con dos productos responde 200 y los dos productos
+  ✓ HU01 · GET /api/products (repositorio simulado) › con la tabla vacía responde 200 con data: []
+  ✓ HU01 · GET /api/products (repositorio simulado) › si la base de datos no está disponible responde 503
+  ✓ HU01 · GET /api/products (repositorio simulado) › ante un error inesperado responde 500 sin exponer detalles internos
+  ✓ Errores generales de la API › una ruta inexistente responde 404 con el formato estándar
+  ✓ Errores generales de la API › un JSON mal formado responde 400
+  ✓ Errores generales de la API › GET /health responde 200
+  ✓ Errores generales de la API › la documentación OpenAPI está publicada en /api/docs.json
+  ✓ Errores generales de la API › CORS permite el origen del frontend
+
+Tests: 12 passed, 12 total · Suites: 2 passed
