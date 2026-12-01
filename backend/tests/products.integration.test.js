@@ -71,4 +71,19 @@ describeSiHayBase("API con PostgreSQL real", () => {
     const filas = await query("SELECT COUNT(*)::int AS total FROM products");
     expect(filas[0].total).toBe(0);
   });
+
+  test("HU03 · una edición válida responde 200 y el cambio persiste al consultar de nuevo", async () => {
+    await ejecutarArchivo("database/seed.sql");
+    const res = await request(app).put("/api/products/1")
+      .send({ name: "Audífonos con cancelación de ruido", price: 1099, image: "https://example.com/a2.jpg" });
+    expect(res.status).toBe(200);
+    const otraVez = await request(app).get("/api/products/1");
+    expect(otraVez.body.data).toEqual({ id: 1, name: "Audífonos con cancelación de ruido", price: 1099, image: "https://example.com/a2.jpg" });
+  });
+
+  test("HU03 · editar un id inexistente responde 404", async () => {
+    const res = await request(app).put("/api/products/12345")
+      .send({ name: "X", price: 1, image: "https://example.com/x.jpg" });
+    expect(res.status).toBe(404);
+  });
 });

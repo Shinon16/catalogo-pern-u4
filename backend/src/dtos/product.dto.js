@@ -31,6 +31,13 @@ export const productInputSchema = z
         : undefined
   });
 
+// Parámetro :id de la URL: entero positivo dentro del rango de SERIAL
+export const productIdSchema = z.coerce
+  .number({ error: "El id debe ser un número" })
+  .int({ error: "El id debe ser un número entero" })
+  .positive({ error: "El id debe ser mayor que 0" })
+  .max(2147483647, { error: "El id está fuera de rango" });
+
 // Convierte los errores de Zod en una lista sencilla: [{ field, message }]
 export function detallesDeValidacion(error) {
   return error.issues.map((issue) => ({

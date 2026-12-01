@@ -29,5 +29,7 @@ export function normalizarError(error) {
 
 export const productsApi = {
   list: async () => (await http.get("/")).data.data,
-  create: async (producto) => (await http.post("/", producto)).data.data
+  create: async (producto) => (await http.post("/", producto)).data.data,
+  getById: async (id) => (await http.get(`/${id}`)).data.data,
+  update: async (id, producto) => (await http.put(`/${id}`, producto)).data.data
 };

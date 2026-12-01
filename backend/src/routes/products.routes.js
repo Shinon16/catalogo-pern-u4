@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { crearProductsController } from "../controllers/products.controller.js";
 import { productInputSchema } from "../dtos/product.dto.js";
-import { requiereJson, validarCuerpo } from "../middlewares/validate.js";
+import { requiereJson, validarCuerpo, validarId } from "../middlewares/validate.js";
 import { metodoNoPermitido } from "../middlewares/errors.js";
 
 export function crearProductsRouter(productsRepository) {
@@ -12,6 +12,11 @@ export function crearProductsRouter(productsRepository) {
     .get(controller.getProducts)
     .post(requiereJson, validarCuerpo(productInputSchema), controller.createProduct)
     .all(metodoNoPermitido(["GET", "POST"]));
+
+  router.route("/:id")
+    .get(validarId, controller.getProductById)
+    .put(validarId, requiereJson, validarCuerpo(productInputSchema), controller.updateProduct)
+    .all(metodoNoPermitido(["GET", "PUT"]));
 
   return router;
 }

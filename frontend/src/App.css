@@ -168,3 +168,27 @@ article h2 {
   justify-content: center;
   margin-top: 0.75rem;
 }
+
+/* ---- Página de producto ---- */
+.edicion {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.edicion .formulario {
+  margin: 1.5rem 0;
+}
+
+.edicion aside h3 {
+  margin: 1.5rem 0 0.5rem;
+  color: #475569;
+  font-size: 1rem;
+}
+
+@media (max-width: 760px) {
+  .edicion {
+    grid-template-columns: 1fr;
+  }
+}

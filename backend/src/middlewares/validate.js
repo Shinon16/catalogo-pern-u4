@@ -1,5 +1,5 @@
 import { HttpError } from "../utils/http-error.js";
-import { detallesDeValidacion } from "../dtos/product.dto.js";
+import { detallesDeValidacion, productIdSchema } from "../dtos/product.dto.js";
 
 // Exige que el cuerpo sea JSON (si no, 415 Unsupported Media Type)
 export function requiereJson(req, res, next) {
@@ -19,4 +19,14 @@ export function validarCuerpo(schema) {
     req.body = resultado.data;
     next();
   };
+}
+
+// Valida el parámetro :id. Si no es un entero positivo responde 400 INVALID_ID.
+export function validarId(req, res, next) {
+  const resultado = productIdSchema.safeParse(req.params.id);
+  if (!resultado.success) {
+    return next(new HttpError(400, "INVALID_ID", "El id del producto no es válido", detallesDeValidacion(resultado.error).map((d) => ({ ...d, field: "id" }))));
+  }
+  req.productId = resultado.data;
+  next();
 }

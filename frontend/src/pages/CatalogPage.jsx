@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { useCatalogStore } from "../store/useCatalogStore.js";
 import ProductCard from "../components/ProductCard.jsx";
 
@@ -28,7 +29,9 @@ export default function CatalogPage() {
 
       <section>
         {productos.map((producto) => (
-          <ProductCard key={producto.id} producto={producto} />
+          <ProductCard key={producto.id} producto={producto}>
+            <Link className="boton" to={`/productos/${producto.id}`}>Editar</Link>
+          </ProductCard>
         ))}
       </section>
     </>

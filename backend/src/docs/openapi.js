@@ -123,6 +123,43 @@ export const openapi = {
           503: errorSchema(503, "DATABASE_UNAVAILABLE", "La base de datos no está disponible. Intenta más tarde")
         }
       }
+    },
+    "/api/products/{id}": {
+      parameters: [
+        { name: "id", in: "path", required: true, description: "Identificador del producto (entero positivo)", schema: { type: "integer", minimum: 1 } }
+      ],
+      get: {
+        tags: ["Productos"],
+        summary: "HU03 · Consultar un producto por id",
+        responses: {
+          200: {
+            description: "Producto encontrado",
+            content: { "application/json": { schema: { type: "object", properties: { data: { $ref: "#/components/schemas/Product" } } } } }
+          },
+          400: errorSchema(400, "INVALID_ID", "El id del producto no es válido"),
+          404: errorSchema(404, "PRODUCT_NOT_FOUND", "No existe un producto con id 999"),
+          503: errorSchema(503, "DATABASE_UNAVAILABLE", "La base de datos no está disponible. Intenta más tarde")
+        }
+      },
+      put: {
+        tags: ["Productos"],
+        summary: "HU03 · Editar un producto (formulario completo)",
+        description: "Reemplaza name, price e image. Se exigen los tres campos con las mismas reglas del alta.",
+        requestBody: {
+          required: true,
+          content: { "application/json": { schema: { $ref: "#/components/schemas/ProductInput" }, example: { name: "Audífonos con cancelación de ruido", price: 1099, image: "https://example.com/a2.jpg" } } }
+        },
+        responses: {
+          200: {
+            description: "Producto actualizado",
+            content: { "application/json": { schema: { type: "object", properties: { data: { $ref: "#/components/schemas/Product" } } } } }
+          },
+          400: validationError,
+          404: errorSchema(404, "PRODUCT_NOT_FOUND", "No existe un producto con id 999"),
+          415: errorSchema(415, "UNSUPPORTED_MEDIA_TYPE", "El cuerpo debe enviarse como application/json"),
+          503: errorSchema(503, "DATABASE_UNAVAILABLE", "La base de datos no está disponible. Intenta más tarde")
+        }
+      }
     }
   },
   components: {

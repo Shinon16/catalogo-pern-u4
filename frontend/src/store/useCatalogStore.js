@@ -28,5 +28,18 @@ export const useCatalogStore = create((set) => ({
     } catch (error) {
       return { ok: false, error: normalizarError(error) };
     }
+  },
+
+  // HU03 · solo reemplaza el producto en el catálogo si la API confirmó el cambio
+  actualizarProducto: async (id, datos) => {
+    try {
+      const producto = await productsApi.update(id, datos);
+      set((estado) => ({
+        productos: estado.productos.map((p) => (p.id === producto.id ? producto : p))
+      }));
+      return { ok: true, producto };
+    } catch (error) {
+      return { ok: false, error: normalizarError(error) };
+    }
   }
 }));
