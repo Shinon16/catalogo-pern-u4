@@ -86,4 +86,19 @@ describeSiHayBase("API con PostgreSQL real", () => {
       .send({ name: "X", price: 1, image: "https://example.com/x.jpg" });
     expect(res.status).toBe(404);
   });
+
+  test("HU04 · eliminar responde 200, lo quita de PostgreSQL y también después de recargar", async () => {
+    await ejecutarArchivo("database/seed.sql");
+    const res = await request(app).delete("/api/products/2");
+    expect(res.status).toBe(200);
+    const lista = await request(app).get("/api/products");
+    expect(lista.body.data.map((p) => p.id)).toEqual([1]);
+    const filas = await query("SELECT COUNT(*)::int AS total FROM products WHERE id = 2");
+    expect(filas[0].total).toBe(0);
+  });
+
+  test("HU04 · eliminar un id que ya no existe responde 404", async () => {
+    const res = await request(app).delete("/api/products/2");
+    expect(res.status).toBe(404);
+  });
 });

@@ -4,7 +4,7 @@ Proyecto de Ingeniería de Software (TecNM Celaya, Unidad 4). Aplicación para c
 
 | Componente | Responsabilidad |
 |------------|-----------------|
-| React + Vite + Axios | Presenta el catálogo y los formularios |
+| React + Vite + Axios + React Router + Zustand | Presenta el catálogo y los formularios; Zustand comparte el estado del catálogo |
 | API REST en Express | Recibe la petición, valida, ejecuta la operación y responde JSON |
 | PostgreSQL en Neon | Almacena los productos y aplica las restricciones del esquema |
 
@@ -21,10 +21,15 @@ backend/
   src/routes/           rutas REST
   src/controllers/      controladores
   src/repositories/     acceso a datos (SQL)
-  src/middlewares/      manejo central de errores
+  src/dtos/             DTO de entrada validado con Zod
+  src/middlewares/      validación (Zod, id, JSON) y manejo central de errores
   src/docs/openapi.js   documentación OpenAPI (Swagger)
   tests/                pruebas Jest + Supertest
 frontend/               React + Vite
+  src/api/              cliente Axios de la API
+  src/store/            estado del catálogo (Zustand)
+  src/pages/            catálogo, alta y página de producto (React Router)
+  src/components/       tarjeta, formulario y confirmación
 docs/                   flujo, pruebas de aceptación, colección de Postman y evidencias
 ```
 
@@ -91,12 +96,17 @@ Abrir la dirección que muestra Vite (normalmente http://localhost:5173).
 
 ## Endpoints
 
-| Método | Ruta | Descripción | Respuestas |
-|--------|------|-------------|------------|
-| GET | `/health` | Comprueba que la API funciona | 200 |
-| GET | `/api/docs` | Documentación interactiva (Swagger UI) | 200 |
-| GET | `/api/docs.json` | Especificación OpenAPI 3 | 200 |
-| GET | `/api/products` | Lista los productos | 200 `{ data: [...] }`, 500, 503 |
+| Método | Ruta | Historia | Descripción | Respuestas |
+|--------|------|----------|-------------|------------|
+| GET | `/health` | — | Comprueba que la API funciona | 200 |
+| GET | `/api/docs` | — | Documentación interactiva (Swagger UI) | 200 |
+| GET | `/api/products` | HU01 | Lista los productos | 200, 503 |
+| POST | `/api/products` | HU02 | Registra un producto (validado con Zod) | 201, 400, 415, 503 |
+| GET | `/api/products/:id` | HU03 | Consulta un producto | 200, 400, 404, 503 |
+| PUT | `/api/products/:id` | HU03 | Edita un producto (formulario completo) | 200, 400, 404, 415, 503 |
+| DELETE | `/api/products/:id` | HU04 | Elimina un producto | 200, 400, 404, 503 |
+
+Cuerpo de POST y PUT (DTO validado con Zod): `name` texto no vacío (se quitan espacios, máx. 255), `price` número mayor que 0 con máximo 2 decimales, `image` URL `http://` o `https://` (máx. 500). Cualquier otro campo se rechaza.
 
 Los errores siempre responden `{ "error": { "status", "code", "message" } }`. Lista completa en [docs/api-errores.md](docs/api-errores.md).
 
@@ -121,7 +131,7 @@ La colección de Postman está en `docs/postman/catalogo-pern.postman_collection
 | Jornada | Historia | Etiqueta | Documentación |
 |---------|----------|----------|---------------|
 | 1 | HU01 · Consultar catálogo | `u4-j1` | [docs/hu01-flujo-y-pruebas.md](docs/hu01-flujo-y-pruebas.md) |
-| 2 | HU02 · Dar de alta | `u4-j2` | pendiente |
-| 3 | HU03 · Editar | `u4-j3` | pendiente |
-| 4 | HU04 · Eliminar | `u4-j4` | pendiente |
+| 2 | HU02 · Dar de alta | `u4-j2` | [docs/entrega2-crud-y-pruebas.md](docs/entrega2-crud-y-pruebas.md) |
+| 3 | HU03 · Editar | `u4-j3` | [docs/entrega2-crud-y-pruebas.md](docs/entrega2-crud-y-pruebas.md) |
+| 4 | HU04 · Eliminar | `u4-j4` | [docs/entrega2-crud-y-pruebas.md](docs/entrega2-crud-y-pruebas.md) |
 | 5 | HU05 · Catálogo publicado | `u4-j5` | pendiente |

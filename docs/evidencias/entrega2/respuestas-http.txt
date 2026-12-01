@@ -1,0 +1,49 @@
+$ POST /api/products  (alta válida)
+HTTP/1.1 201 Created
+Location: /api/products/5
+{"data":{"id":5,"name":"Monitor 24 pulgadas","price":3299.99,"image":"https://example.com/monitor.jpg"}}
+
+$ POST /api/products  (precio negativo, URL inválida, nombre vacío)
+HTTP/1.1 400 Bad Request
+{"error":{"status":400,"code":"VALIDATION_ERROR","message":"Los datos enviados no son válidos","details":[{"field":"name","message":"El nombre no puede estar vacío"},{"field":"price","message":"El precio debe ser mayor que 0"},{"field":"image","message":"La imagen debe ser una URL válida que empiece con http:// o https://"}]}}
+
+$ POST /api/products  (campo extra id)
+HTTP/1.1 400 Bad Request
+{"error":{"status":400,"code":"VALIDATION_ERROR","message":"Los datos enviados no son válidos","details":[{"field":"id","message":"Campo no permitido: id. Solo se aceptan name, price e image"}]}}
+
+$ POST /api/products  (Content-Type text/plain)
+HTTP/1.1 415 Unsupported Media Type
+{"error":{"status":415,"code":"UNSUPPORTED_MEDIA_TYPE","message":"El cuerpo debe enviarse como application/json"}}
+
+$ GET /api/products/1
+HTTP/1.1 200 OK
+{"data":{"id":1,"name":"Audífonos inalámbricos","price":899,"image":"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"}}
+
+$ PUT /api/products/1  (edición válida)
+HTTP/1.1 200 OK
+{"data":{"id":1,"name":"Audífonos Pro","price":1099,"image":"https://example.com/a2.jpg"}}
+
+$ PUT /api/products/1  (cuerpo parcial)
+HTTP/1.1 400 Bad Request
+{"error":{"status":400,"code":"VALIDATION_ERROR","message":"Los datos enviados no son válidos","details":[{"field":"price","message":"El precio es obligatorio y debe ser un número"},{"field":"image","message":"La imagen es obligatoria y debe ser una URL"}]}}
+
+$ PUT /api/products/999  (id inexistente)
+HTTP/1.1 404 Not Found
+{"error":{"status":404,"code":"PRODUCT_NOT_FOUND","message":"No existe un producto con id 999"}}
+
+$ GET /api/products/abc  (id inválido)
+HTTP/1.1 400 Bad Request
+{"error":{"status":400,"code":"INVALID_ID","message":"El id del producto no es válido","details":[{"field":"id","message":"El id debe ser un número"}]}}
+
+$ DELETE /api/products/2
+HTTP/1.1 200 OK
+{"data":{"id":2,"name":"Reloj inteligente","price":1499.5,"image":"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},"message":"Se eliminó el producto 2"}
+
+$ DELETE /api/products/2  (otra vez)
+HTTP/1.1 404 Not Found
+{"error":{"status":404,"code":"PRODUCT_NOT_FOUND","message":"No existe un producto con id 2"}}
+
+$ PATCH /api/products/1  (método no permitido)
+HTTP/1.1 405 Method Not Allowed
+Allow: GET, PUT, DELETE
+{"error":{"status":405,"code":"METHOD_NOT_ALLOWED","message":"El método PATCH no está permitido en /api/products/1. Permitidos: GET, PUT, DELETE"}}

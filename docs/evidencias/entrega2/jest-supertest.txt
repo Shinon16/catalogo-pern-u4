@@ -1,0 +1,58 @@
+hu01.consulta.test.js
+  ✓ HU01 · GET /api/products (repositorio simulado) › con dos productos responde 200 y los dos productos
+  ✓ HU01 · GET /api/products (repositorio simulado) › con la tabla vacía responde 200 con data: []
+  ✓ HU01 · GET /api/products (repositorio simulado) › si la base de datos no está disponible responde 503
+  ✓ HU01 · GET /api/products (repositorio simulado) › ante un error inesperado responde 500 sin exponer detalles internos
+  ✓ Errores generales de la API › una ruta inexistente responde 404 con el formato estándar
+  ✓ Errores generales de la API › un JSON mal formado responde 400
+  ✓ Errores generales de la API › GET /health responde 200
+  ✓ Errores generales de la API › la documentación OpenAPI está publicada en /api/docs.json
+  ✓ Errores generales de la API › CORS permite el origen del frontend
+hu02.alta.test.js
+  ✓ HU02 · POST /api/products › un alta válida responde 201, devuelve el producto y la cabecera Location
+  ✓ HU02 · POST /api/products › el producto creado aparece después en la lista
+  ✓ HU02 · POST /api/products › quita los espacios del nombre antes de guardar
+  ✓ HU02 · POST /api/products › nombre vacío responde 400 y NO crea el registro
+  ✓ HU02 · POST /api/products › nombre solo con espacios responde 400 y NO crea el registro
+  ✓ HU02 · POST /api/products › precio negativo responde 400 y NO crea el registro
+  ✓ HU02 · POST /api/products › precio cero responde 400 y NO crea el registro
+  ✓ HU02 · POST /api/products › precio como texto responde 400 y NO crea el registro
+  ✓ HU02 · POST /api/products › precio con más de 2 decimales responde 400 y NO crea el registro
+  ✓ HU02 · POST /api/products › URL de imagen inválida responde 400 y NO crea el registro
+  ✓ HU02 · POST /api/products › imagen con protocolo no permitido responde 400 y NO crea el registro
+  ✓ HU02 · POST /api/products › faltan campos obligatorios -> 400 con un detalle por campo
+  ✓ HU02 · POST /api/products › un campo extra (por ejemplo id) -> 400
+  ✓ HU02 · POST /api/products › un cuerpo que no es JSON -> 415
+  ✓ HU02 · POST /api/products › un método no permitido en /api/products -> 405 con cabecera Allow
+hu03.editar.test.js
+  ✓ HU03 · GET /api/products/:id › un id existente responde 200 con el producto
+  ✓ HU03 · GET /api/products/:id › un id inexistente responde 404 PRODUCT_NOT_FOUND
+  ✓ HU03 · GET /api/products/:id › un id inválido (abc) responde 400 INVALID_ID
+  ✓ HU03 · GET /api/products/:id › un id inválido (0) responde 400 INVALID_ID
+  ✓ HU03 · GET /api/products/:id › un id inválido (-3) responde 400 INVALID_ID
+  ✓ HU03 · GET /api/products/:id › un id inválido (1.5) responde 400 INVALID_ID
+  ✓ HU03 · GET /api/products/:id › un id inválido (99999999999) responde 400 INVALID_ID
+  ✓ HU03 · PUT /api/products/:id › una edición válida responde 200 y el cambio persiste
+  ✓ HU03 · PUT /api/products/:id › un id inexistente responde 404
+  ✓ HU03 · PUT /api/products/:id › datos inválidos responden 400 y no modifican el producto
+  ✓ HU03 · PUT /api/products/:id › PUT exige el formulario completo: un cuerpo parcial responde 400
+  ✓ HU03 · PUT /api/products/:id › un id inválido responde 400 antes de validar el cuerpo
+  ✓ HU03 · PUT /api/products/:id › un método no permitido en /api/products/:id -> 405
+hu04.eliminar.test.js
+  ✓ HU04 · DELETE /api/products/:id › confirmar la baja responde 200 y devuelve el producto eliminado
+  ✓ HU04 · DELETE /api/products/:id › el producto eliminado ya no aparece en la lista
+  ✓ HU04 · DELETE /api/products/:id › si el id ya no existe responde 404 (por ejemplo, al borrar dos veces)
+  ✓ HU04 · DELETE /api/products/:id › un id inválido responde 400 y no intenta borrar
+  ✓ HU04 · DELETE /api/products/:id › DELETE sobre la colección completa no está permitido (405)
+products.integration.test.js
+  ✓ API con PostgreSQL real › con dos productos en PostgreSQL la API responde 200 y ambos
+  ✓ API con PostgreSQL real › con la tabla vacía responde 200 con data: []
+  ✓ API con PostgreSQL real › el esquema rechaza un precio no positivo (restricción CHECK)
+  ✓ API con PostgreSQL real › HU02 · un alta válida responde 201 y persiste en PostgreSQL
+  ✓ API con PostgreSQL real › HU02 · un precio inválido responde 400 y no crea registro
+  ✓ API con PostgreSQL real › HU03 · una edición válida responde 200 y el cambio persiste al consultar de nuevo
+  ✓ API con PostgreSQL real › HU03 · editar un id inexistente responde 404
+  ✓ API con PostgreSQL real › HU04 · eliminar responde 200, lo quita de PostgreSQL y también después de recargar
+  ✓ API con PostgreSQL real › HU04 · eliminar un id que ya no existe responde 404
+
+Tests: 51 passed, 51 total · Suites: 5 de 5

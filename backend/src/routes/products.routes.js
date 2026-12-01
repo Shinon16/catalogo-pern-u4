@@ -16,7 +16,8 @@ export function crearProductsRouter(productsRepository) {
   router.route("/:id")
     .get(validarId, controller.getProductById)
     .put(validarId, requiereJson, validarCuerpo(productInputSchema), controller.updateProduct)
-    .all(metodoNoPermitido(["GET", "PUT"]));
+    .delete(validarId, controller.deleteProduct)
+    .all(metodoNoPermitido(["GET", "PUT", "DELETE"]));
 
   return router;
 }

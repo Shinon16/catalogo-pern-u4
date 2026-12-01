@@ -41,5 +41,21 @@ export const useCatalogStore = create((set) => ({
     } catch (error) {
       return { ok: false, error: normalizarError(error) };
     }
+  },
+
+  // HU04 · quita el producto del catálogo solo si la API confirmó la baja
+  eliminarProducto: async (id) => {
+    try {
+      await productsApi.remove(id);
+      set((estado) => ({ productos: estado.productos.filter((p) => p.id !== id) }));
+      return { ok: true };
+    } catch (error) {
+      const detalle = normalizarError(error);
+      // Si ya no existía (404), también lo quitamos de la vista
+      if (detalle.status === 404) {
+        set((estado) => ({ productos: estado.productos.filter((p) => p.id !== id) }));
+      }
+      return { ok: false, error: detalle };
+    }
   }
 }));

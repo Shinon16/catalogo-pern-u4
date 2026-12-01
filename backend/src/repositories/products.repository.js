@@ -34,6 +34,11 @@ export const productsRepository = {
     return filas[0] ? aProducto(filas[0]) : null;
   },
 
+  async remove(id) {
+    const filas = await query(`DELETE FROM products WHERE id = $1 RETURNING ${COLUMNAS}`, [id]);
+    return filas[0] ? aProducto(filas[0]) : null;
+  },
+
   async create({ name, price, image }) {
     const filas = await query(
       `INSERT INTO products (name, price, image) VALUES ($1, $2, $3) RETURNING ${COLUMNAS}`,
