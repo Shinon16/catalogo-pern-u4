@@ -1,0 +1,32 @@
+import { create } from "zustand";
+import { productsApi, normalizarError } from "../api/products.js";
+
+// Estado compartido del catálogo (Zustand).
+// Solo se actualiza con datos CONFIRMADOS por la API: si una operación falla,
+// el catálogo conserva el último dato confirmado.
+export const useCatalogStore = create((set) => ({
+  productos: [],
+  cargando: false,
+  error: null,
+
+  cargarProductos: async () => {
+    set({ cargando: true, error: null });
+    try {
+      const productos = await productsApi.list();
+      set({ productos, cargando: false });
+    } catch (error) {
+      set({ error: normalizarError(error), cargando: false });
+    }
+  },
+
+  // HU02 · devuelve { ok, producto } o { ok:false, error }
+  crearProducto: async (datos) => {
+    try {
+      const producto = await productsApi.create(datos);
+      set((estado) => ({ productos: [...estado.productos, producto] }));
+      return { ok: true, producto };
+    } catch (error) {
+      return { ok: false, error: normalizarError(error) };
+    }
+  }
+}));

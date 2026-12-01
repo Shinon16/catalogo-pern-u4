@@ -7,7 +7,7 @@ import { readFile } from "node:fs/promises";
 const URL_PRUEBAS = process.env.TEST_DATABASE_URL;
 const describeSiHayBase = URL_PRUEBAS ? describe : describe.skip;
 
-describeSiHayBase("HU01 · GET /api/products con PostgreSQL real", () => {
+describeSiHayBase("API con PostgreSQL real", () => {
   let app;
   let query;
 
@@ -54,5 +54,21 @@ describeSiHayBase("HU01 · GET /api/products con PostgreSQL real", () => {
     await expect(
       query("INSERT INTO products (name, price, image) VALUES ($1, $2, $3)", ["X", -5, "https://example.com/x.jpg"])
     ).rejects.toThrow();
+  });
+
+  test("HU02 · un alta válida responde 201 y persiste en PostgreSQL", async () => {
+    const res = await request(app).post("/api/products")
+      .send({ name: "  Monitor 24 pulgadas ", price: 3299.99, image: "https://example.com/monitor.jpg" });
+    expect(res.status).toBe(201);
+    const filas = await query("SELECT name, price FROM products WHERE id = $1", [res.body.data.id]);
+    expect(filas[0]).toEqual({ name: "Monitor 24 pulgadas", price: "3299.99" });
+  });
+
+  test("HU02 · un precio inválido responde 400 y no crea registro", async () => {
+    const res = await request(app).post("/api/products")
+      .send({ name: "Mouse", price: -5, image: "https://example.com/mouse.jpg" });
+    expect(res.status).toBe(400);
+    const filas = await query("SELECT COUNT(*)::int AS total FROM products");
+    expect(filas[0].total).toBe(0);
   });
 });

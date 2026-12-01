@@ -14,6 +14,14 @@ function esErrorDeConexion(error) {
   );
 }
 
+// 405 cuando la ruta existe pero el método HTTP no está permitido
+export function metodoNoPermitido(permitidos) {
+  return (req, res, next) => {
+    res.set("Allow", permitidos.join(", "));
+    next(new HttpError(405, "METHOD_NOT_ALLOWED", `El método ${req.method} no está permitido en ${req.originalUrl}. Permitidos: ${permitidos.join(", ")}`));
+  };
+}
+
 // 404 para cualquier ruta que no exista
 export function rutaNoEncontrada(req, res, next) {
   next(new HttpError(404, "ROUTE_NOT_FOUND", `No existe la ruta ${req.method} ${req.originalUrl}`));
@@ -31,6 +39,9 @@ export function manejarErrores(error, req, res, next) {
     respuesta = new HttpError(400, "INVALID_JSON", "El cuerpo de la petición no es un JSON válido");
   } else if (error.type === "entity.too.large") {
     respuesta = new HttpError(413, "PAYLOAD_TOO_LARGE", "El cuerpo de la petición es demasiado grande");
+  } else if (error.code === "23514" || error.code === "22003" || error.code === "23502") {
+    // La base de datos rechazó el dato por una restricción (CHECK, rango numérico o NOT NULL)
+    respuesta = new HttpError(400, "CONSTRAINT_VIOLATION", "La base de datos rechazó los datos por no cumplir las restricciones del esquema");
   } else if (esErrorDeConexion(error)) {
     console.error("Base de datos no disponible:", error.message);
     respuesta = new HttpError(503, "DATABASE_UNAVAILABLE", "La base de datos no está disponible. Intenta más tarde");
