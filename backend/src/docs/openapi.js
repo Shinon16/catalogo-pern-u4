@@ -11,6 +11,23 @@ const errorSchema = (status, code, message) => ({
   }
 });
 
+const validationError = {
+  description: "Datos inválidos (validación con Zod)",
+  content: {
+    "application/json": {
+      schema: { $ref: "#/components/schemas/Error" },
+      example: {
+        error: {
+          status: 400,
+          code: "VALIDATION_ERROR",
+          message: "Los datos enviados no son válidos",
+          details: [{ field: "price", message: "El precio debe ser mayor que 0" }]
+        }
+      }
+    }
+  }
+};
+
 export const openapi = {
   openapi: "3.0.3",
   info: {
@@ -78,6 +95,33 @@ export const openapi = {
           500: errorSchema(500, "INTERNAL_ERROR", "Ocurrió un error interno en el servidor"),
           503: errorSchema(503, "DATABASE_UNAVAILABLE", "La base de datos no está disponible. Intenta más tarde")
         }
+      },
+      post: {
+        tags: ["Productos"],
+        summary: "HU02 · Registrar un producto",
+        description:
+          "Crea un producto. El cuerpo se valida con Zod (DTO): `name` texto no vacío (se quitan espacios), " +
+          "`price` número positivo con máximo 2 decimales, `image` URL http(s). No se aceptan otros campos.",
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: { $ref: "#/components/schemas/ProductInput" },
+              example: { name: "Teclado mecánico", price: 1250.5, image: "https://example.com/teclado.jpg" }
+            }
+          }
+        },
+        responses: {
+          201: {
+            description: "Producto creado. La cabecera Location apunta al nuevo recurso.",
+            content: { "application/json": { example: { data: { id: 3, name: "Teclado mecánico", price: 1250.5, image: "https://example.com/teclado.jpg" } } } }
+          },
+          400: validationError,
+          405: errorSchema(405, "METHOD_NOT_ALLOWED", "El método no está permitido en esta ruta"),
+          415: errorSchema(415, "UNSUPPORTED_MEDIA_TYPE", "El cuerpo debe enviarse como application/json"),
+          500: errorSchema(500, "INTERNAL_ERROR", "Ocurrió un error interno en el servidor"),
+          503: errorSchema(503, "DATABASE_UNAVAILABLE", "La base de datos no está disponible. Intenta más tarde")
+        }
       }
     }
   },
@@ -91,6 +135,16 @@ export const openapi = {
           name: { type: "string", example: "Audífonos inalámbricos" },
           price: { type: "number", format: "float", minimum: 0.01, example: 899 },
           image: { type: "string", format: "uri", example: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" }
+        }
+      },
+      ProductInput: {
+        type: "object",
+        additionalProperties: false,
+        required: ["name", "price", "image"],
+        properties: {
+          name: { type: "string", minLength: 1, maxLength: 255, example: "Teclado mecánico" },
+          price: { type: "number", exclusiveMinimum: 0, maximum: 99999999.99, multipleOf: 0.01, example: 1250.5 },
+          image: { type: "string", format: "uri", maxLength: 500, pattern: "^https?://", example: "https://example.com/teclado.jpg" }
         }
       },
       Error: {

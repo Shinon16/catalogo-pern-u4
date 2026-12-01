@@ -63,3 +63,108 @@ article h2 {
   font-weight: 700;
   font-size: 1.1rem;
 }
+
+/* ---- Navegación ---- */
+.barra {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e4e7;
+}
+
+.barra a {
+  color: #334155;
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+}
+
+.barra a.active {
+  background: #13294b;
+  color: #fff;
+}
+
+.estado.exito {
+  background: #ecfdf3;
+  color: #027a48;
+}
+
+/* ---- Formulario ---- */
+.formulario {
+  display: grid;
+  gap: 1rem;
+  max-width: 520px;
+  margin: 1.5rem auto;
+  text-align: left;
+}
+
+.formulario label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.formulario input {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.formulario input[aria-invalid="true"] {
+  border-color: #d92d20;
+  background: #fff8f7;
+}
+
+.campo-error {
+  color: #b42318;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.vista-previa {
+  max-height: 160px;
+  object-fit: contain;
+  border: 1px solid #e5e4e7;
+  border-radius: 8px;
+}
+
+/* ---- Botones ---- */
+.boton {
+  font: inherit;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #1f2937;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.boton.primario {
+  background: #13294b;
+  border-color: #13294b;
+  color: #fff;
+}
+
+.boton.peligro {
+  background: #fff;
+  border-color: #d92d20;
+  color: #b42318;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
