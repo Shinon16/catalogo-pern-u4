@@ -1,0 +1,172 @@
+newman
+
+Catálogo PERN - U4
+
+❏ Sistema
+↳ Health check
+  GET http://localhost:3000/health [200 OK, 936B, 20ms]
+  ✓  Responde 200
+  ✓  Mensaje de estado
+
+↳ Documentación OpenAPI
+  GET http://localhost:3000/api/docs.json [200 OK, 10.62kB, 3ms]
+  ✓  Responde 200
+  ✓  Documenta /api/products
+
+❏ HU01 - Consultar catálogo
+↳ GET /api/products
+  GET http://localhost:3000/api/products [200 OK, 1.16kB, 11ms]
+  ✓  Responde 200
+  ✓  Responde JSON
+  ✓  data es un arreglo
+  ✓  Cada producto tiene id, name, price (número) e image
+  ✓  Tiempo de respuesta menor a 2 s
+  ┌
+  │ 'Productos recibidos:', 2
+  └
+
+↳ Ruta inexistente (404)
+  GET http://localhost:3000/api/productos [404 Not Found, 994B, 2ms]
+  ✓  Responde 404
+  ✓  Formato de error estándar
+
+↳ JSON mal formado (400)
+  POST http://localhost:3000/api/products [400 Bad Request, 1kB, 4ms]
+  ✓  Responde 400
+  ✓  Código INVALID_JSON
+
+❏ HU02 - Registrar producto
+↳ POST alta válida (201)
+  POST http://localhost:3000/api/products [201 Created, 1.02kB, 5ms]
+  ✓  Responde 201
+  ✓  Devuelve el producto con id
+  ✓  Cabecera Location
+
+↳ POST quita espacios del nombre (201)
+  POST http://localhost:3000/api/products [201 Created, 1.02kB, 5ms]
+  ✓  Responde 201
+  ✓  Nombre sin espacios
+
+↳ POST precio inválido (400)
+  POST http://localhost:3000/api/products [400 Bad Request, 1.07kB, 3ms]
+  ✓  Responde 400
+  ✓  Código VALIDATION_ERROR
+  ✓  Detalle en price
+
+↳ POST precio como texto (400)
+  POST http://localhost:3000/api/products [400 Bad Request, 1.09kB, 3ms]
+  ✓  Responde 400
+  ✓  Código VALIDATION_ERROR
+
+↳ POST nombre vacío (400)
+  POST http://localhost:3000/api/products [400 Bad Request, 1.07kB, 3ms]
+  ✓  Responde 400
+  ✓  Código VALIDATION_ERROR
+
+↳ POST URL inválida (400)
+  POST http://localhost:3000/api/products [400 Bad Request, 1.11kB, 3ms]
+  ✓  Responde 400
+  ✓  Código VALIDATION_ERROR
+
+↳ POST campo extra (400)
+  POST http://localhost:3000/api/products [400 Bad Request, 1.1kB, 2ms]
+  ✓  Responde 400
+  ✓  Código VALIDATION_ERROR
+
+↳ POST sin JSON (415)
+  POST http://localhost:3000/api/products [415 Unsupported Media Type, 1.02kB, 2ms]
+  ✓  Responde 415
+  ✓  Código UNSUPPORTED_MEDIA_TYPE
+
+↳ PATCH no permitido (405)
+  PATCH http://localhost:3000/api/products [405 Method Not Allowed, 1.06kB, 2ms]
+  ✓  Responde 405
+  ✓  Código METHOD_NOT_ALLOWED
+  ✓  Cabecera Allow
+
+❏ HU03 - Editar producto
+↳ GET por id (200)
+  GET http://localhost:3000/api/products/3 [200 OK, 991B, 5ms]
+  ✓  Responde 200
+  ✓  Es el producto creado
+
+↳ PUT edición válida (200)
+  PUT http://localhost:3000/api/products/3 [200 OK, 997B, 4ms]
+  ✓  Responde 200
+  ✓  Precio actualizado
+
+↳ GET confirma que el cambio persiste (200)
+  GET http://localhost:3000/api/products/3 [200 OK, 997B, 2ms]
+  ✓  Responde 200
+  ✓  Nombre persistido
+
+↳ PUT datos inválidos (400)
+  PUT http://localhost:3000/api/products/3 [400 Bad Request, 1.07kB, 3ms]
+  ✓  Responde 400
+  ✓  Código VALIDATION_ERROR
+
+↳ PUT parcial (400)
+  PUT http://localhost:3000/api/products/3 [400 Bad Request, 1.16kB, 3ms]
+  ✓  Responde 400
+  ✓  Código VALIDATION_ERROR
+
+↳ PUT id inexistente (404)
+  PUT http://localhost:3000/api/products/999999 [404 Not Found, 995B, 4ms]
+  ✓  Responde 404
+  ✓  Código PRODUCT_NOT_FOUND
+
+↳ GET id inexistente (404)
+  GET http://localhost:3000/api/products/999999 [404 Not Found, 995B, 4ms]
+  ✓  Responde 404
+  ✓  Código PRODUCT_NOT_FOUND
+
+↳ GET id inválido (400)
+  GET http://localhost:3000/api/products/abc [400 Bad Request, 1.05kB, 3ms]
+  ✓  Responde 400
+  ✓  Código INVALID_ID
+
+❏ HU04 - Eliminar producto
+↳ DELETE baja confirmada (200)
+  DELETE http://localhost:3000/api/products/3 [200 OK, 1.03kB, 3ms]
+  ✓  Responde 200
+  ✓  Devuelve el eliminado
+
+↳ GET después de eliminar (404)
+  GET http://localhost:3000/api/products/3 [404 Not Found, 990B, 5ms]
+  ✓  Responde 404
+  ✓  Código PRODUCT_NOT_FOUND
+
+↳ DELETE de nuevo (404)
+  DELETE http://localhost:3000/api/products/3 [404 Not Found, 990B, 2ms]
+  ✓  Responde 404
+  ✓  Código PRODUCT_NOT_FOUND
+
+↳ DELETE id inválido (400)
+  DELETE http://localhost:3000/api/products/0 [400 Bad Request, 1.05kB, 3ms]
+  ✓  Responde 400
+  ✓  Código INVALID_ID
+
+↳ DELETE sobre la colección (405)
+  DELETE http://localhost:3000/api/products [405 Method Not Allowed, 1.07kB, 3ms]
+  ✓  Responde 405
+  ✓  Código METHOD_NOT_ALLOWED
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              27 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              27 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               0 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              60 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 506ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 13.36kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 4ms [min: 2ms, max: 20ms, s.d.: 3ms] │
+└─────────────────────────────────────────────────────────────┘

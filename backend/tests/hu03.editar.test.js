@@ -69,6 +69,6 @@ describe("HU03 · PUT /api/products/:id", () => {
   test("un método no permitido en /api/products/:id -> 405", async () => {
     const res = await request(appCon(crearRepositorioFalso([existente]))).patch("/api/products/1");
     expect(res.status).toBe(405);
-    expect(res.headers.allow).toBe("GET, PUT");
+    expect(res.headers.allow).toBe("GET, PUT, DELETE");
   });
 });

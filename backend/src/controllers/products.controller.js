@@ -50,6 +50,17 @@ export function crearProductsController(productsRepository) {
       } catch (error) {
         next(error);
       }
+    },
+
+    // HU04 · DELETE /api/products/:id -> 200 { data: producto eliminado } | 404
+    async deleteProduct(req, res, next) {
+      try {
+        const product = await productsRepository.remove(req.productId);
+        if (!product) throw noEncontrado(req.productId);
+        res.status(200).json({ data: product, message: `Se eliminó el producto ${product.id}` });
+      } catch (error) {
+        next(error);
+      }
     }
   };
 }

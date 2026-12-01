@@ -159,6 +159,19 @@ export const openapi = {
           415: errorSchema(415, "UNSUPPORTED_MEDIA_TYPE", "El cuerpo debe enviarse como application/json"),
           503: errorSchema(503, "DATABASE_UNAVAILABLE", "La base de datos no está disponible. Intenta más tarde")
         }
+      },
+      delete: {
+        tags: ["Productos"],
+        summary: "HU04 · Eliminar un producto",
+        responses: {
+          200: {
+            description: "Producto eliminado (se devuelve el registro borrado)",
+            content: { "application/json": { example: { data: { id: 2, name: "Reloj inteligente", price: 1499.5, image: "https://example.com/reloj.jpg" }, message: "Se eliminó el producto 2" } } }
+          },
+          400: errorSchema(400, "INVALID_ID", "El id del producto no es válido"),
+          404: errorSchema(404, "PRODUCT_NOT_FOUND", "No existe un producto con id 2"),
+          503: errorSchema(503, "DATABASE_UNAVAILABLE", "La base de datos no está disponible. Intenta más tarde")
+        }
       }
     }
   },
